@@ -1,0 +1,1450 @@
+{
+  "aura": "1.0",
+  "title": "galaxy",
+  "created": "2026-05-03T00:00:00Z",
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "concept",
+      "label": "The Universe",
+      "content": "Everything that exists \u2014 all matter, energy, space, and time. The universe is approximately 13.8 billion years old and 93 billion light-years in diameter. It contains an estimated 2 trillion galaxies.",
+      "weight": 1.0,
+      "pulse": 0.95,
+      "tags": [],
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": "n2",
+      "type": "insight",
+      "label": "Everything is connected",
+      "content": "No object, force, or event in the universe is truly isolated. Gravity, electromagnetism, and quantum entanglement weave all things into a single interdependent system.",
+      "weight": 0.9,
+      "pulse": 0.8,
+      "tags": [],
+      "x": 28,
+      "y": -18
+    },
+    {
+      "id": "n3",
+      "type": "question",
+      "label": "Why does anything exist?",
+      "content": "The deepest question in philosophy and physics: why is there something rather than nothing? No scientific theory fully answers this. It may be unanswerable by definition.",
+      "weight": 0.88,
+      "pulse": 0.9,
+      "tags": [],
+      "x": -22,
+      "y": 25
+    },
+    {
+      "id": "n4",
+      "type": "concept",
+      "label": "Space-Time",
+      "content": "Einstein's general relativity unified space and time into a single four-dimensional fabric. Mass and energy curve this fabric, and what we call gravity is the curvature itself.",
+      "weight": 0.88,
+      "pulse": 0.7,
+      "tags": [],
+      "x": 20,
+      "y": 30
+    },
+    {
+      "id": "n5",
+      "type": "concept",
+      "label": "Dark Matter",
+      "content": "An invisible substance making up ~27% of the universe's total mass-energy. It does not emit, absorb, or reflect light, yet its gravitational effects shape every galaxy and galactic cluster.",
+      "weight": 0.85,
+      "pulse": 0.65,
+      "tags": [],
+      "x": -30,
+      "y": -20
+    },
+    {
+      "id": "n6",
+      "type": "concept",
+      "label": "Dark Energy",
+      "content": "An unknown force making up ~68% of the universe. It drives the accelerating expansion of space itself. Its nature is one of the greatest unsolved problems in physics.",
+      "weight": 0.85,
+      "pulse": 0.65,
+      "tags": [],
+      "x": 0,
+      "y": -35
+    },
+    {
+      "id": "n7",
+      "type": "concept",
+      "label": "The Big Bang",
+      "content": "The universe began ~13.8 billion years ago from an extremely hot, dense singularity. In the first fraction of a second, all known physics played out.",
+      "weight": 0.82,
+      "pulse": 0.75,
+      "tags": [],
+      "x": 18.0,
+      "y": 14.5
+    },
+    {
+      "id": "n8",
+      "type": "concept",
+      "label": "Quantum Mechanics",
+      "content": "The physics of the very small. Particles do not have definite states until observed. The uncertainty principle, superposition, and entanglement govern all atomic and subatomic behaviour.",
+      "weight": 0.84,
+      "pulse": 0.68,
+      "tags": [],
+      "x": 16.9,
+      "y": 41.0
+    },
+    {
+      "id": "n9",
+      "type": "fact",
+      "label": "Four fundamental forces",
+      "content": "Gravity, electromagnetism, the strong nuclear force, and the weak nuclear force. These four interactions govern every physical process in the known universe.",
+      "weight": 0.75,
+      "pulse": 0.45,
+      "tags": [],
+      "x": -28.2,
+      "y": 66.0
+    },
+    {
+      "id": "n10",
+      "type": "insight",
+      "label": "E = mc\u00b2",
+      "content": "Mass and energy are equivalent and interchangeable. A tiny amount of mass contains an enormous amount of energy. This equation underlies nuclear power, stellar fusion, and the Big Bang itself.",
+      "weight": 0.78,
+      "pulse": 0.55,
+      "tags": [],
+      "x": -65.7,
+      "y": 34.2
+    },
+    {
+      "id": "n11",
+      "type": "concept",
+      "label": "Entropy",
+      "content": "A measure of disorder in a system. The second law of thermodynamics states that entropy always increases in a closed system. This is why time moves forward and why stars eventually die.",
+      "weight": 0.72,
+      "pulse": 0.5,
+      "tags": [],
+      "x": -89.2,
+      "y": 1.8
+    },
+    {
+      "id": "n12",
+      "type": "question",
+      "label": "Is time real?",
+      "content": "Physics treats time as a dimension, but it behaves differently from space \u2014 it has a direction (entropy), yet quantum mechanics is time-symmetric. Some physicists argue time is an emergent illusion.",
+      "weight": 0.7,
+      "pulse": 0.82,
+      "tags": [],
+      "x": -100.6,
+      "y": -59.9
+    },
+    {
+      "id": "n13",
+      "type": "fact",
+      "label": "The Planck length",
+      "content": "The smallest meaningful unit of length: 1.616 \u00d7 10\u207b\u00b3\u2075 metres. Below this scale, our current theories of space break down entirely.",
+      "weight": 0.62,
+      "pulse": 0.38,
+      "tags": [],
+      "x": -57.5,
+      "y": -112.4
+    },
+    {
+      "id": "n14",
+      "type": "concept",
+      "label": "String theory",
+      "content": "A theoretical framework proposing that all fundamental particles are tiny vibrating strings of energy in 10 or 11 dimensions. Unproven but mathematically rich.",
+      "weight": 0.68,
+      "pulse": 0.42,
+      "tags": [],
+      "x": 56.3,
+      "y": -140.2
+    },
+    {
+      "id": "n15",
+      "type": "insight",
+      "label": "The observer effect",
+      "content": "In quantum mechanics, the act of measuring a system disturbs it. At the fundamental level, the universe does not have a definite state independent of observation.",
+      "weight": 0.65,
+      "pulse": 0.6,
+      "tags": [],
+      "x": 127.5,
+      "y": -110.4
+    },
+    {
+      "id": "n16",
+      "type": "question",
+      "label": "What is a particle?",
+      "content": "Quantum field theory says particles are excitations in underlying fields that permeate all of space. What looks like a tiny ball is really a localised ripple in an infinite field.",
+      "weight": 0.62,
+      "pulse": 0.5,
+      "tags": [],
+      "x": 169.8,
+      "y": 21.9
+    },
+    {
+      "id": "n17",
+      "type": "concept",
+      "label": "Stars",
+      "content": "Massive balls of plasma held together by gravity, generating energy through nuclear fusion. Stars are the engines of the universe \u2014 they forge every heavy element heavier than hydrogen and helium.",
+      "weight": 0.82,
+      "pulse": 0.72,
+      "tags": [],
+      "x": -36.4,
+      "y": 26.0
+    },
+    {
+      "id": "n18",
+      "type": "fact",
+      "label": "Our Sun",
+      "content": "A medium-sized G-type star, 4.6 billion years old, containing 99.86% of the solar system's total mass. It will expand into a red giant in ~5 billion years, eventually engulfing Earth.",
+      "weight": 0.75,
+      "pulse": 0.55,
+      "tags": [],
+      "x": -51.5,
+      "y": 1.7
+    },
+    {
+      "id": "n19",
+      "type": "concept",
+      "label": "Black holes",
+      "content": "Regions where gravity is so intense that nothing \u2014 not even light \u2014 can escape. They form from collapsed massive stars and can range from stellar mass to billions of solar masses at galaxy centres.",
+      "weight": 0.85,
+      "pulse": 0.88,
+      "tags": [],
+      "x": -46.1,
+      "y": -58.6
+    },
+    {
+      "id": "n20",
+      "type": "concept",
+      "label": "Neutron stars",
+      "content": "The compressed cores left after a supernova. A teaspoon of neutron star material weighs about a billion tonnes. They spin up to 716 times per second.",
+      "weight": 0.72,
+      "pulse": 0.6,
+      "tags": [],
+      "x": -22.9,
+      "y": -84.5
+    },
+    {
+      "id": "n21",
+      "type": "fact",
+      "label": "The Milky Way",
+      "content": "Our galaxy \u2014 a barred spiral galaxy containing 100\u2013400 billion stars, roughly 100,000 light-years across. Our solar system sits about 26,000 light-years from the galactic centre.",
+      "weight": 0.78,
+      "pulse": 0.52,
+      "tags": [],
+      "x": 73.7,
+      "y": -91.2
+    },
+    {
+      "id": "n22",
+      "type": "concept",
+      "label": "Supernovae",
+      "content": "Explosive deaths of massive stars. For a brief moment a single supernova can outshine an entire galaxy. Supernovae scatter heavy elements across space \u2014 you are made of this stardust.",
+      "weight": 0.75,
+      "pulse": 0.78,
+      "tags": [],
+      "x": 136.5,
+      "y": -26.5
+    },
+    {
+      "id": "n23",
+      "type": "insight",
+      "label": "You are stardust",
+      "content": "Every atom heavier than hydrogen in your body was forged in the nuclear furnace of a star that died before our solar system formed. We are the universe experiencing itself.",
+      "weight": 0.8,
+      "pulse": 0.85,
+      "tags": [],
+      "x": 152.1,
+      "y": 53.9
+    },
+    {
+      "id": "n24",
+      "type": "fact",
+      "label": "Andromeda collision",
+      "content": "The Andromeda Galaxy is approaching the Milky Way at ~110 km/s. In ~4.5 billion years the two will collide and merge into a single elliptical galaxy.",
+      "weight": 0.62,
+      "pulse": 0.45,
+      "tags": [],
+      "x": 86.6,
+      "y": 147.5
+    },
+    {
+      "id": "n25",
+      "type": "question",
+      "label": "Are there other universes?",
+      "content": "The multiverse hypothesis suggests our universe is one of many \u2014 perhaps infinitely many \u2014 each with different physical constants. This may be untestable and thus outside the reach of science.",
+      "weight": 0.72,
+      "pulse": 0.75,
+      "tags": [],
+      "x": -64.8,
+      "y": 180.0
+    },
+    {
+      "id": "n26",
+      "type": "concept",
+      "label": "Gravitational waves",
+      "content": "Ripples in space-time caused by violent events \u2014 colliding black holes, merging neutron stars. First detected in 2015 by LIGO. They travel at the speed of light and pass through everything.",
+      "weight": 0.7,
+      "pulse": 0.5,
+      "tags": [],
+      "x": -172.6,
+      "y": 114.0
+    },
+    {
+      "id": "n27",
+      "type": "concept",
+      "label": "Life",
+      "content": "Self-replicating, energy-consuming, evolving chemical systems. Life on Earth began ~3.8 billion years ago. Whether it exists elsewhere remains the most exciting open question in science.",
+      "weight": 0.82,
+      "pulse": 0.72,
+      "tags": [],
+      "x": -17.8,
+      "y": -23.0
+    },
+    {
+      "id": "n28",
+      "type": "insight",
+      "label": "Evolution",
+      "content": "All life on Earth shares a common ancestor. Natural selection acting on random genetic variation over billions of years produced every species that has ever lived.",
+      "weight": 0.8,
+      "pulse": 0.6,
+      "tags": [],
+      "x": -4.0,
+      "y": -54.6
+    },
+    {
+      "id": "n29",
+      "type": "question",
+      "label": "What is consciousness?",
+      "content": "The hard problem: why is there subjective experience at all? Why does processing information feel like something? Neuroscience describes the mechanism but not the experience itself.",
+      "weight": 0.85,
+      "pulse": 0.92,
+      "tags": [],
+      "x": 40.0,
+      "y": -60.0
+    },
+    {
+      "id": "n30",
+      "type": "concept",
+      "label": "DNA",
+      "content": "The molecule of heredity. A double helix encoding genetic instructions in sequences of four bases. Three billion base pairs in human DNA encode ~20,000 genes.",
+      "weight": 0.75,
+      "pulse": 0.5,
+      "tags": [],
+      "x": 88.8,
+      "y": -23.7
+    },
+    {
+      "id": "n31",
+      "type": "insight",
+      "label": "The Fermi Paradox",
+      "content": "If intelligent life is statistically likely in a universe with trillions of planets, why have we detected no signals? The silence is deafening and deeply unnerving.",
+      "weight": 0.78,
+      "pulse": 0.88,
+      "tags": [],
+      "x": 91.9,
+      "y": 63.3
+    },
+    {
+      "id": "n32",
+      "type": "concept",
+      "label": "The brain",
+      "content": "~86 billion neurons forming ~100 trillion synaptic connections. The most complex known structure in the universe. Generates thought, memory, emotion, and the experience of being alive.",
+      "weight": 0.8,
+      "pulse": 0.7,
+      "tags": [],
+      "x": 43.3,
+      "y": 118.9
+    },
+    {
+      "id": "n33",
+      "type": "question",
+      "label": "Are we alone?",
+      "content": "Given 400 billion stars in the Milky Way alone, many with Earth-like planets, the probability of other life seems high. Yet we have zero confirmed evidence. The question remains open.",
+      "weight": 0.75,
+      "pulse": 0.85,
+      "tags": [],
+      "x": -38.7,
+      "y": 155.7
+    },
+    {
+      "id": "n34",
+      "type": "memory",
+      "label": "First look at Earth from space",
+      "content": "On December 24, 1968, Apollo 8 astronaut William Anders photographed Earth rising over the lunar surface. 'Earthrise' \u2014 a fragile blue marble in the void \u2014 changed how humanity sees itself.",
+      "weight": 0.7,
+      "pulse": 0.65,
+      "tags": [],
+      "x": -156.4,
+      "y": 72.5
+    },
+    {
+      "id": "n35",
+      "type": "emotion",
+      "label": "The Overview Effect",
+      "content": "Astronauts who see Earth from orbit report a profound cognitive shift \u2014 borders dissolve, fragility becomes visceral, and the unity of all life feels undeniable. A feeling of responsibility, awe, and love.",
+      "weight": 0.72,
+      "pulse": 0.9,
+      "tags": [],
+      "x": -192.9,
+      "y": -21.0
+    },
+    {
+      "id": "n36",
+      "type": "insight",
+      "label": "Emergence",
+      "content": "Complex behaviour arises from simple rules. Consciousness from neurons. Life from chemistry. Galaxies from gravity and gas. The whole is always more than the sum of its parts.",
+      "weight": 0.78,
+      "pulse": 0.68,
+      "tags": [],
+      "x": -149.8,
+      "y": -135.6
+    },
+    {
+      "id": "n37",
+      "type": "concept",
+      "label": "Time",
+      "content": "The dimension in which events occur in sequence. Measured by change. Physics treats past and future almost symmetrically, yet we experience only one direction \u2014 always toward higher entropy.",
+      "weight": 0.82,
+      "pulse": 0.7,
+      "tags": [],
+      "x": 36.9,
+      "y": -22.8
+    },
+    {
+      "id": "n38",
+      "type": "concept",
+      "label": "Light",
+      "content": "Electromagnetic radiation travelling at 299,792,458 m/s in vacuum \u2014 the universal speed limit. Light is both particle and wave. It is how we know almost everything about the cosmos.",
+      "weight": 0.8,
+      "pulse": 0.75,
+      "tags": [],
+      "x": 64.2,
+      "y": 2.9
+    },
+    {
+      "id": "n39",
+      "type": "fact",
+      "label": "Speed of light",
+      "content": "Light from the Sun takes 8 minutes 20 seconds to reach Earth. From the next nearest star, Proxima Centauri, it takes 4.24 years. From the edge of the observable universe: 46 billion years.",
+      "weight": 0.7,
+      "pulse": 0.42,
+      "tags": [],
+      "x": 55.4,
+      "y": 64.7
+    },
+    {
+      "id": "n40",
+      "type": "concept",
+      "label": "Gravity",
+      "content": "The weakest of the four forces yet the one that dominates at cosmic scales. It curves space-time, holds galaxies together, ignites stars, and ultimately determines the fate of the universe.",
+      "weight": 0.82,
+      "pulse": 0.6,
+      "tags": [],
+      "x": 18.4,
+      "y": 84.0
+    },
+    {
+      "id": "n41",
+      "type": "question",
+      "label": "What came before the Big Bang?",
+      "content": "The question may be meaningless \u2014 time itself began with the Big Bang. But some models propose a pre-existing quantum foam, a cyclic universe, or a tunneling event from nothing.",
+      "weight": 0.75,
+      "pulse": 0.88,
+      "tags": [],
+      "x": -51.2,
+      "y": 96.5
+    },
+    {
+      "id": "n42",
+      "type": "concept",
+      "label": "Intelligence",
+      "content": "The capacity to acquire knowledge, reason, and solve novel problems. It has evolved independently multiple times on Earth. Its artificial form may be the defining technology of the 21st century.",
+      "weight": 0.82,
+      "pulse": 0.72,
+      "tags": [],
+      "x": -132.4,
+      "y": 57.0
+    },
+    {
+      "id": "n43",
+      "type": "insight",
+      "label": "We are the universe knowing itself",
+      "content": "Carl Sagan: 'We are a way for the cosmos to know itself.' Every thought you have is the universe experiencing its own existence through a temporary arrangement of stardust.",
+      "weight": 0.85,
+      "pulse": 0.9,
+      "tags": [],
+      "x": -130.2,
+      "y": -65.0
+    },
+    {
+      "id": "n44",
+      "type": "concept",
+      "label": "Mathematics",
+      "content": "The unreasonable effectiveness of mathematics in describing physical reality baffles physicists and philosophers. Is math discovered or invented? Either way, the universe speaks it fluently.",
+      "weight": 0.78,
+      "pulse": 0.62,
+      "tags": [],
+      "x": -69.9,
+      "y": -152.0
+    },
+    {
+      "id": "n45",
+      "type": "concept",
+      "label": "Information",
+      "content": "Some physicists argue information is more fundamental than matter or energy. Black hole thermodynamics suggests the universe may be processing information at its most basic level.",
+      "weight": 0.75,
+      "pulse": 0.65,
+      "tags": [],
+      "x": 68.9,
+      "y": -174.4
+    },
+    {
+      "id": "n46",
+      "type": "question",
+      "label": "Is the universe a simulation?",
+      "content": "If sufficiently advanced civilisations run ancestor simulations, simulated minds would outnumber real ones by astronomical ratios. Nick Bostrom's trilemma: either civilisations go extinct, don't simulate, or we're in a simulation.",
+      "weight": 0.7,
+      "pulse": 0.8,
+      "tags": [],
+      "x": 138.8,
+      "y": -142.5
+    },
+    {
+      "id": "n47",
+      "type": "fact",
+      "label": "Observable universe",
+      "content": "The sphere of space we can see, limited by light travel time since the Big Bang: 93 billion light-years in diameter. The total universe is likely far larger \u2014 possibly infinite.",
+      "weight": 0.58,
+      "pulse": 0.35,
+      "tags": [],
+      "x": 537.2,
+      "y": 26.4
+    },
+    {
+      "id": "n48",
+      "type": "fact",
+      "label": "Age of the universe",
+      "content": "13.787 \u00b1 0.020 billion years, measured via the cosmic microwave background. Earth formed 4.54 billion years ago \u2014 about one third of the way through the universe's current age.",
+      "weight": 0.58,
+      "pulse": 0.32,
+      "tags": [],
+      "x": 635.7,
+      "y": 234.4
+    },
+    {
+      "id": "n49",
+      "type": "concept",
+      "label": "Cosmic web",
+      "content": "On the largest scales, galaxies are not randomly distributed. They form a vast foam-like structure of filaments, walls, and voids \u2014 the largest known structure in the universe.",
+      "weight": 0.62,
+      "pulse": 0.42,
+      "tags": [],
+      "x": 465.9,
+      "y": 248.9
+    },
+    {
+      "id": "n50",
+      "type": "fact",
+      "label": "Atoms are mostly empty",
+      "content": "If a hydrogen atom were the size of a football stadium, its nucleus would be a grape at the centre. Everything you see and touch is almost entirely empty space held together by fields.",
+      "weight": 0.6,
+      "pulse": 0.45,
+      "tags": [],
+      "x": 184.0,
+      "y": 562.8
+    },
+    {
+      "id": "n51",
+      "type": "question",
+      "label": "What is nothing?",
+      "content": "True vacuum is not nothing \u2014 it seethes with quantum fluctuations. Virtual particle pairs appear and annihilate constantly. Even empty space has energy. There may be no such thing as nothing.",
+      "weight": 0.65,
+      "pulse": 0.78,
+      "tags": [],
+      "x": 336.3,
+      "y": 356.9
+    },
+    {
+      "id": "n52",
+      "type": "emotion",
+      "label": "Cosmic awe",
+      "content": "The feeling that arises when scale becomes real \u2014 when you grasp that the universe contains more stars than grains of sand on Earth, and each star may have worlds around it.",
+      "weight": 0.65,
+      "pulse": 0.88,
+      "tags": [],
+      "x": 271.6,
+      "y": 555.1
+    },
+    {
+      "id": "n53",
+      "type": "memory",
+      "label": "Pale Blue Dot",
+      "content": "On February 14, 1990, Voyager 1 turned its camera back toward Earth from 6 billion km away. The photo shows Earth as a fraction of a pixel \u2014 a mote of dust suspended in a sunbeam.",
+      "weight": 0.68,
+      "pulse": 0.7,
+      "tags": [],
+      "x": -210.6,
+      "y": 532.8
+    },
+    {
+      "id": "n54",
+      "type": "insight",
+      "label": "The anthropic principle",
+      "content": "The universe's physical constants are fine-tuned to permit life. Change the strength of gravity or the electron mass by a tiny amount and stars, chemistry, and life become impossible.",
+      "weight": 0.65,
+      "pulse": 0.55,
+      "tags": [],
+      "x": -44.6,
+      "y": 562.2
+    },
+    {
+      "id": "n55",
+      "type": "concept",
+      "label": "Cosmic inflation",
+      "content": "In the first 10\u207b\u00b3\u00b2 seconds the universe expanded faster than light by a factor of 10\u00b2\u2076 or more. This explains the uniformity of the cosmic microwave background and the flatness of space.",
+      "weight": 0.62,
+      "pulse": 0.42,
+      "tags": [],
+      "x": -534.4,
+      "y": 264.7
+    },
+    {
+      "id": "n56",
+      "type": "fact",
+      "label": "Cosmic microwave background",
+      "content": "The afterglow of the Big Bang. Light released 380,000 years after the Big Bang, now stretched to microwave frequencies, filling the entire sky at a temperature of 2.725 K.",
+      "weight": 0.6,
+      "pulse": 0.35,
+      "tags": [],
+      "x": -656.8,
+      "y": 129.3
+    },
+    {
+      "id": "n57",
+      "type": "concept",
+      "label": "Exoplanets",
+      "content": "As of 2025, over 5,500 planets outside our solar system have been confirmed. Many are rocky, orbit in the habitable zone, and have liquid water \u2014 the basic ingredient for life as we know it.",
+      "weight": 0.65,
+      "pulse": 0.5,
+      "tags": [],
+      "x": -498.0,
+      "y": 399.7
+    },
+    {
+      "id": "n58",
+      "type": "question",
+      "label": "What is the fate of the universe?",
+      "content": "Current evidence suggests accelerating expansion will continue. In ~10\u00b9\u2070\u2070 years: a cold, dark, nearly empty void \u2014 the heat death. All stars burned out, black holes evaporated, entropy maximised.",
+      "weight": 0.68,
+      "pulse": 0.72,
+      "tags": [],
+      "x": -591.8,
+      "y": -86.6
+    },
+    {
+      "id": "n59",
+      "type": "fact",
+      "label": "Neutrinos",
+      "content": "Ghost particles with near-zero mass that barely interact with matter. Right now, ~65 billion neutrinos from the Sun pass through every square centimetre of your body every second. You never feel them.",
+      "weight": 0.58,
+      "pulse": 0.38,
+      "tags": [],
+      "x": -618.0,
+      "y": -61.4
+    },
+    {
+      "id": "n60",
+      "type": "concept",
+      "label": "Wormholes",
+      "content": "Hypothetical tunnels through space-time, predicted by general relativity but never observed. If stable wormholes could exist, they would allow travel across vast cosmic distances \u2014 or even time travel.",
+      "weight": 0.65,
+      "pulse": 0.62,
+      "tags": [],
+      "x": -556.2,
+      "y": -148.2
+    },
+    {
+      "id": "n61",
+      "type": "insight",
+      "label": "The universe is 74% hydrogen",
+      "content": "Hydrogen is the simplest element \u2014 one proton, one electron. Most of the universe has barely changed since three minutes after the Big Bang, when hydrogen and helium first formed.",
+      "weight": 0.6,
+      "pulse": 0.38,
+      "tags": [],
+      "x": -470.7,
+      "y": -504.3
+    },
+    {
+      "id": "n62",
+      "type": "memory",
+      "label": "First Moon landing",
+      "content": "On July 20, 1969, Neil Armstrong stepped onto the lunar surface. For the first time in 4.5 billion years, a living creature from Earth stood on another world.",
+      "weight": 0.7,
+      "pulse": 0.65,
+      "tags": [],
+      "x": -68.5,
+      "y": -533.6
+    },
+    {
+      "id": "n63",
+      "type": "emotion",
+      "label": "Existential loneliness",
+      "content": "The universe is 13.8 billion years old and 93 billion light-years wide. In this context, human civilisation \u2014 6,000 years of recorded history \u2014 is a single heartbeat. This is either terrifying or liberating.",
+      "weight": 0.68,
+      "pulse": 0.85,
+      "tags": [],
+      "x": -73.7,
+      "y": -514.1
+    },
+    {
+      "id": "n64",
+      "type": "question",
+      "label": "Can we escape the universe?",
+      "content": "General relativity allows for closed timelike curves and bubble drive concepts. But current physics offers no mechanism to leave the observable universe. We may be permanently contained within it.",
+      "weight": 0.62,
+      "pulse": 0.7,
+      "tags": [],
+      "x": 305.9,
+      "y": -597.8
+    },
+    {
+      "id": "n65",
+      "type": "concept",
+      "label": "Quantum entanglement",
+      "content": "Two entangled particles remain correlated regardless of the distance between them. Measuring one instantly determines the state of the other. Einstein called it 'spooky action at a distance.' It is real.",
+      "weight": 0.68,
+      "pulse": 0.62,
+      "tags": [],
+      "x": 163.8,
+      "y": -598.6
+    },
+    {
+      "id": "n66",
+      "type": "fact",
+      "label": "The Sun burns 600M tonnes/sec",
+      "content": "Every second, the Sun converts 600 million tonnes of hydrogen into helium through nuclear fusion, releasing energy equivalent to 4 \u00d7 10\u00b2\u2076 watts. It has done this for 4.6 billion years.",
+      "weight": 0.58,
+      "pulse": 0.38,
+      "tags": [],
+      "x": 368.9,
+      "y": -357.4
+    },
+    {
+      "id": "n67",
+      "type": "insight",
+      "label": "Physics breaks at singularities",
+      "content": "At the centre of a black hole and at the Big Bang itself, our best equations produce infinities \u2014 meaningless results. These singularities mark the boundaries of what current physics can describe.",
+      "weight": 0.68,
+      "pulse": 0.6,
+      "tags": [],
+      "x": 560.0,
+      "y": -211.6
+    },
+    {
+      "id": "n68",
+      "type": "concept",
+      "label": "The multiverse",
+      "content": "Multiple independent universes may exist in a higher-dimensional space. Eternal inflation naturally produces a landscape of bubble universes, each with different physics. Most are incompatible with life.",
+      "weight": 0.65,
+      "pulse": 0.55,
+      "tags": [],
+      "x": 595.5,
+      "y": -37.4
+    }
+  ],
+  "edges": [
+    {
+      "from": "n7",
+      "to": "n1",
+      "type": "causes",
+      "strength": 1.0,
+      "id": "e1"
+    },
+    {
+      "from": "n1",
+      "to": "n4",
+      "type": "supports",
+      "strength": 0.9,
+      "id": "e2"
+    },
+    {
+      "from": "n1",
+      "to": "n5",
+      "type": "supports",
+      "strength": 0.85,
+      "id": "e3"
+    },
+    {
+      "from": "n1",
+      "to": "n6",
+      "type": "supports",
+      "strength": 0.85,
+      "id": "e4"
+    },
+    {
+      "from": "n1",
+      "to": "n2",
+      "type": "inspires",
+      "strength": 0.88,
+      "id": "e5"
+    },
+    {
+      "from": "n1",
+      "to": "n3",
+      "type": "questions",
+      "strength": 0.9,
+      "id": "e6"
+    },
+    {
+      "from": "n4",
+      "to": "n40",
+      "type": "supports",
+      "strength": 0.9,
+      "id": "e7"
+    },
+    {
+      "from": "n4",
+      "to": "n26",
+      "type": "causes",
+      "strength": 0.85,
+      "id": "e8"
+    },
+    {
+      "from": "n4",
+      "to": "n19",
+      "type": "leads to",
+      "strength": 0.88,
+      "id": "e9"
+    },
+    {
+      "from": "n5",
+      "to": "n21",
+      "type": "supports",
+      "strength": 0.75,
+      "id": "e10"
+    },
+    {
+      "from": "n6",
+      "to": "n58",
+      "type": "inspires",
+      "strength": 0.82,
+      "id": "e11"
+    },
+    {
+      "from": "n7",
+      "to": "n8",
+      "type": "leads to",
+      "strength": 0.8,
+      "id": "e12"
+    },
+    {
+      "from": "n7",
+      "to": "n41",
+      "type": "questions",
+      "strength": 0.9,
+      "id": "e13"
+    },
+    {
+      "from": "n7",
+      "to": "n55",
+      "type": "causes",
+      "strength": 0.88,
+      "id": "e14"
+    },
+    {
+      "from": "n7",
+      "to": "n56",
+      "type": "causes",
+      "strength": 0.85,
+      "id": "e15"
+    },
+    {
+      "from": "n8",
+      "to": "n15",
+      "type": "supports",
+      "strength": 0.9,
+      "id": "e16"
+    },
+    {
+      "from": "n8",
+      "to": "n65",
+      "type": "causes",
+      "strength": 0.88,
+      "id": "e17"
+    },
+    {
+      "from": "n8",
+      "to": "n16",
+      "type": "questions",
+      "strength": 0.85,
+      "id": "e18"
+    },
+    {
+      "from": "n8",
+      "to": "n14",
+      "type": "inspires",
+      "strength": 0.7,
+      "id": "e19"
+    },
+    {
+      "from": "n8",
+      "to": "n13",
+      "type": "leads to",
+      "strength": 0.78,
+      "id": "e20"
+    },
+    {
+      "from": "n10",
+      "to": "n17",
+      "type": "causes",
+      "strength": 0.85,
+      "id": "e21"
+    },
+    {
+      "from": "n10",
+      "to": "n7",
+      "type": "supports",
+      "strength": 0.88,
+      "id": "e22"
+    },
+    {
+      "from": "n9",
+      "to": "n40",
+      "type": "supports",
+      "strength": 0.9,
+      "id": "e23"
+    },
+    {
+      "from": "n9",
+      "to": "n8",
+      "type": "supports",
+      "strength": 0.82,
+      "id": "e24"
+    },
+    {
+      "from": "n11",
+      "to": "n58",
+      "type": "causes",
+      "strength": 0.85,
+      "id": "e25"
+    },
+    {
+      "from": "n11",
+      "to": "n12",
+      "type": "inspires",
+      "strength": 0.78,
+      "id": "e26"
+    },
+    {
+      "from": "n45",
+      "to": "n19",
+      "type": "questions",
+      "strength": 0.72,
+      "id": "e27"
+    },
+    {
+      "from": "n45",
+      "to": "n46",
+      "type": "inspires",
+      "strength": 0.75,
+      "id": "e28"
+    },
+    {
+      "from": "n17",
+      "to": "n22",
+      "type": "leads to",
+      "strength": 0.9,
+      "id": "e29"
+    },
+    {
+      "from": "n17",
+      "to": "n19",
+      "type": "leads to",
+      "strength": 0.85,
+      "id": "e30"
+    },
+    {
+      "from": "n17",
+      "to": "n20",
+      "type": "leads to",
+      "strength": 0.82,
+      "id": "e31"
+    },
+    {
+      "from": "n17",
+      "to": "n23",
+      "type": "inspires",
+      "strength": 0.92,
+      "id": "e32"
+    },
+    {
+      "from": "n17",
+      "to": "n10",
+      "type": "supports",
+      "strength": 0.85,
+      "id": "e33"
+    },
+    {
+      "from": "n18",
+      "to": "n17",
+      "type": "supports",
+      "strength": 0.88,
+      "id": "e34"
+    },
+    {
+      "from": "n18",
+      "to": "n66",
+      "type": "supports",
+      "strength": 0.9,
+      "id": "e35"
+    },
+    {
+      "from": "n22",
+      "to": "n23",
+      "type": "causes",
+      "strength": 0.95,
+      "id": "e36"
+    },
+    {
+      "from": "n22",
+      "to": "n27",
+      "type": "causes",
+      "strength": 0.8,
+      "id": "e37"
+    },
+    {
+      "from": "n19",
+      "to": "n67",
+      "type": "causes",
+      "strength": 0.88,
+      "id": "e38"
+    },
+    {
+      "from": "n19",
+      "to": "n26",
+      "type": "causes",
+      "strength": 0.82,
+      "id": "e39"
+    },
+    {
+      "from": "n21",
+      "to": "n18",
+      "type": "supports",
+      "strength": 0.88,
+      "id": "e40"
+    },
+    {
+      "from": "n21",
+      "to": "n24",
+      "type": "leads to",
+      "strength": 0.85,
+      "id": "e41"
+    },
+    {
+      "from": "n26",
+      "to": "n4",
+      "type": "supports",
+      "strength": 0.85,
+      "id": "e42"
+    },
+    {
+      "from": "n57",
+      "to": "n33",
+      "type": "inspires",
+      "strength": 0.88,
+      "id": "e43"
+    },
+    {
+      "from": "n57",
+      "to": "n27",
+      "type": "inspires",
+      "strength": 0.72,
+      "id": "e44"
+    },
+    {
+      "from": "n27",
+      "to": "n30",
+      "type": "supports",
+      "strength": 0.92,
+      "id": "e45"
+    },
+    {
+      "from": "n27",
+      "to": "n28",
+      "type": "causes",
+      "strength": 0.9,
+      "id": "e46"
+    },
+    {
+      "from": "n27",
+      "to": "n32",
+      "type": "leads to",
+      "strength": 0.85,
+      "id": "e47"
+    },
+    {
+      "from": "n27",
+      "to": "n33",
+      "type": "questions",
+      "strength": 0.88,
+      "id": "e48"
+    },
+    {
+      "from": "n27",
+      "to": "n31",
+      "type": "inspires",
+      "strength": 0.82,
+      "id": "e49"
+    },
+    {
+      "from": "n28",
+      "to": "n30",
+      "type": "supports",
+      "strength": 0.9,
+      "id": "e50"
+    },
+    {
+      "from": "n32",
+      "to": "n29",
+      "type": "inspires",
+      "strength": 0.92,
+      "id": "e51"
+    },
+    {
+      "from": "n32",
+      "to": "n42",
+      "type": "leads to",
+      "strength": 0.85,
+      "id": "e52"
+    },
+    {
+      "from": "n29",
+      "to": "n15",
+      "type": "inspires",
+      "strength": 0.72,
+      "id": "e53"
+    },
+    {
+      "from": "n23",
+      "to": "n43",
+      "type": "supports",
+      "strength": 0.95,
+      "id": "e54"
+    },
+    {
+      "from": "n36",
+      "to": "n27",
+      "type": "causes",
+      "strength": 0.85,
+      "id": "e55"
+    },
+    {
+      "from": "n36",
+      "to": "n1",
+      "type": "inspires",
+      "strength": 0.75,
+      "id": "e56"
+    },
+    {
+      "from": "n35",
+      "to": "n2",
+      "type": "inspires",
+      "strength": 0.88,
+      "id": "e57"
+    },
+    {
+      "from": "n35",
+      "to": "n52",
+      "type": "causes",
+      "strength": 0.9,
+      "id": "e58"
+    },
+    {
+      "from": "n53",
+      "to": "n35",
+      "type": "causes",
+      "strength": 0.88,
+      "id": "e59"
+    },
+    {
+      "from": "n62",
+      "to": "n35",
+      "type": "inspires",
+      "strength": 0.75,
+      "id": "e60"
+    },
+    {
+      "from": "n63",
+      "to": "n52",
+      "type": "inspires",
+      "strength": 0.72,
+      "id": "e61"
+    },
+    {
+      "from": "n63",
+      "to": "n33",
+      "type": "causes",
+      "strength": 0.8,
+      "id": "e62"
+    },
+    {
+      "from": "n31",
+      "to": "n33",
+      "type": "questions",
+      "strength": 0.9,
+      "id": "e63"
+    },
+    {
+      "from": "n38",
+      "to": "n39",
+      "type": "supports",
+      "strength": 0.92,
+      "id": "e64"
+    },
+    {
+      "from": "n38",
+      "to": "n56",
+      "type": "supports",
+      "strength": 0.72,
+      "id": "e65"
+    },
+    {
+      "from": "n38",
+      "to": "n47",
+      "type": "supports",
+      "strength": 0.8,
+      "id": "e66"
+    },
+    {
+      "from": "n37",
+      "to": "n11",
+      "type": "supports",
+      "strength": 0.85,
+      "id": "e67"
+    },
+    {
+      "from": "n37",
+      "to": "n12",
+      "type": "inspires",
+      "strength": 0.9,
+      "id": "e68"
+    },
+    {
+      "from": "n37",
+      "to": "n7",
+      "type": "causes",
+      "strength": 0.82,
+      "id": "e69"
+    },
+    {
+      "from": "n40",
+      "to": "n19",
+      "type": "causes",
+      "strength": 0.92,
+      "id": "e70"
+    },
+    {
+      "from": "n40",
+      "to": "n17",
+      "type": "causes",
+      "strength": 0.88,
+      "id": "e71"
+    },
+    {
+      "from": "n40",
+      "to": "n49",
+      "type": "causes",
+      "strength": 0.78,
+      "id": "e72"
+    },
+    {
+      "from": "n42",
+      "to": "n43",
+      "type": "leads to",
+      "strength": 0.85,
+      "id": "e73"
+    },
+    {
+      "from": "n42",
+      "to": "n46",
+      "type": "inspires",
+      "strength": 0.72,
+      "id": "e74"
+    },
+    {
+      "from": "n44",
+      "to": "n67",
+      "type": "questions",
+      "strength": 0.75,
+      "id": "e75"
+    },
+    {
+      "from": "n44",
+      "to": "n14",
+      "type": "supports",
+      "strength": 0.72,
+      "id": "e76"
+    },
+    {
+      "from": "n44",
+      "to": "n1",
+      "type": "inspires",
+      "strength": 0.68,
+      "id": "e77"
+    },
+    {
+      "from": "n43",
+      "to": "n3",
+      "type": "inspires",
+      "strength": 0.9,
+      "id": "e78"
+    },
+    {
+      "from": "n43",
+      "to": "n52",
+      "type": "causes",
+      "strength": 0.88,
+      "id": "e79"
+    },
+    {
+      "from": "n60",
+      "to": "n4",
+      "type": "supports",
+      "strength": 0.72,
+      "id": "e80"
+    },
+    {
+      "from": "n60",
+      "to": "n19",
+      "type": "inspires",
+      "strength": 0.7,
+      "id": "e81"
+    },
+    {
+      "from": "n59",
+      "to": "n9",
+      "type": "supports",
+      "strength": 0.72,
+      "id": "e82"
+    },
+    {
+      "from": "n59",
+      "to": "n61",
+      "type": "supports",
+      "strength": 0.6,
+      "id": "e83"
+    },
+    {
+      "from": "n50",
+      "to": "n8",
+      "type": "supports",
+      "strength": 0.78,
+      "id": "e84"
+    },
+    {
+      "from": "n50",
+      "to": "n16",
+      "type": "inspires",
+      "strength": 0.75,
+      "id": "e85"
+    },
+    {
+      "from": "n51",
+      "to": "n8",
+      "type": "inspires",
+      "strength": 0.78,
+      "id": "e86"
+    },
+    {
+      "from": "n51",
+      "to": "n3",
+      "type": "questions",
+      "strength": 0.85,
+      "id": "e87"
+    },
+    {
+      "from": "n47",
+      "to": "n1",
+      "type": "supports",
+      "strength": 0.88,
+      "id": "e88"
+    },
+    {
+      "from": "n48",
+      "to": "n7",
+      "type": "supports",
+      "strength": 0.85,
+      "id": "e89"
+    },
+    {
+      "from": "n49",
+      "to": "n5",
+      "type": "supports",
+      "strength": 0.8,
+      "id": "e90"
+    },
+    {
+      "from": "n54",
+      "to": "n3",
+      "type": "inspires",
+      "strength": 0.8,
+      "id": "e91"
+    },
+    {
+      "from": "n54",
+      "to": "n68",
+      "type": "inspires",
+      "strength": 0.75,
+      "id": "e92"
+    },
+    {
+      "from": "n68",
+      "to": "n25",
+      "type": "supports",
+      "strength": 0.9,
+      "id": "e93"
+    },
+    {
+      "from": "n68",
+      "to": "n46",
+      "type": "inspires",
+      "strength": 0.65,
+      "id": "e94"
+    },
+    {
+      "from": "n55",
+      "to": "n68",
+      "type": "causes",
+      "strength": 0.72,
+      "id": "e95"
+    },
+    {
+      "from": "n64",
+      "to": "n4",
+      "type": "questions",
+      "strength": 0.72,
+      "id": "e96"
+    },
+    {
+      "from": "n58",
+      "to": "n11",
+      "type": "supports",
+      "strength": 0.85,
+      "id": "e97"
+    },
+    {
+      "from": "n34",
+      "to": "n53",
+      "type": "inspires",
+      "strength": 0.78,
+      "id": "e98"
+    },
+    {
+      "from": "n34",
+      "to": "n35",
+      "type": "causes",
+      "strength": 0.88,
+      "id": "e99"
+    }
+  ]
+}

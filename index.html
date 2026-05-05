@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AURA — Cognitive Web</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-font-smoothing:antialiased;}
+html,body{width:100%;height:100%;overflow:hidden;}
+:root{
+  --bg:#161618; --bg2:#1c1c1e; --bg3:#2c2c2e; --bg4:#3a3a3c; --bg5:#48484a;
+  --border:rgba(255,255,255,0.08); --border2:rgba(255,255,255,0.14); --border3:rgba(255,255,255,0.24);
+  --text:rgba(255,255,255,0.92); --text2:rgba(255,255,255,0.55); --text3:rgba(255,255,255,0.28);
+  --blue:#0a84ff; --blue2:#0071e3; --red:#ff453a; --orange:#ff9f0a; --green:#30d158;
+  --font:-apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',sans-serif;
+  --mono:'SF Mono','Fira Code','Cascadia Code',monospace;
+  --r:6px; --r2:10px;
+}
+body { font-family:var(--font); font-size:13px; color:var(--text); background:var(--bg); }
+#app { display:flex; flex-direction:column; height:100vh; }
+
+/* ── TOPBAR ── */
+#topbar {
+  height:50px; flex-shrink:0;
+  background:rgba(28,28,30,0.98);
+  border-bottom:1px solid var(--border);
+  display:flex; align-items:center; gap:12px; padding:0 16px;
+  position:relative; user-select:none;
+}
+.mode-pills { display:flex; background:var(--bg3); border-radius:9px; padding:3px; gap:2px; }
+.mpill {
+  font-size:12px; font-weight:500; padding:4px 16px;
+  border:none; border-radius:7px; cursor:pointer;
+  background:transparent; color:var(--text2); transition:all .17s;
+}
+.mpill.on { background:var(--bg5); color:var(--text); box-shadow:0 1px 4px rgba(0,0,0,0.5); }
+.win-title {
+  position:absolute; left:50%; transform:translateX(-50%);
+  display:flex; align-items:center; gap:7px;
+  font-size:13px; font-weight:600; color:var(--text2); pointer-events:none;
+}
+.wdot { width:7px; height:7px; border-radius:50%; background:var(--blue); box-shadow:0 0 8px var(--blue); }
+.top-right { display:flex; gap:8px; align-items:center; margin-left:auto; }
+#statsbadge {
+  font-family:var(--mono); font-size:10px; color:var(--text3);
+  background:var(--bg3); padding:3px 9px; border-radius:20px; border:1px solid var(--border);
+}
+.tbtn {
+  font-family:var(--font); font-size:12px; font-weight:500;
+  padding:5px 13px; border-radius:var(--r);
+  border:1px solid var(--border2); background:var(--bg3); color:var(--text2);
+  cursor:pointer; transition:all .14s;
+}
+.tbtn:hover { background:var(--bg4); border-color:var(--border3); color:var(--text); }
+.tbtn.primary { background:var(--blue); border-color:var(--blue2); color:#fff; font-weight:600; }
+.tbtn.primary:hover { background:#0c8eff; }
+
+/* ── WORKSPACE ── */
+#workspace { flex:1; display:flex; overflow:hidden; }
+
+/* ── SIDEBAR ── */
+.sidebar {
+  width:264px; flex-shrink:0; background:var(--bg2);
+  display:flex; flex-direction:column; overflow:hidden;
+  transition:width .22s ease, opacity .22s ease;
+}
+.sidebar.hidden { width:0; opacity:0; pointer-events:none; }
+#sidebar-left  { border-right:1px solid var(--border); }
+#sidebar-right { width:280px; border-left:1px solid var(--border); }
+
+.sb-head { padding:11px 14px 10px; border-bottom:1px solid var(--border); flex-shrink:0; }
+.sb-title { font-size:11px; font-weight:700; color:var(--text3); letter-spacing:.08em; text-transform:uppercase; }
+.sb-body { flex:1; overflow-y:auto; }
+.sb-body::-webkit-scrollbar { width:3px; }
+.sb-body::-webkit-scrollbar-thumb { background:var(--bg5); border-radius:2px; }
+
+/* ── FORM ── */
+.f-sec { padding:11px 14px 6px; }
+.f-label {
+  font-size:10px; font-weight:700; color:var(--text3);
+  letter-spacing:.08em; text-transform:uppercase;
+  display:flex; align-items:center; gap:7px; margin-bottom:8px;
+}
+.step-dot {
+  width:17px; height:17px; border-radius:50%; background:var(--bg4);
+  display:flex; align-items:center; justify-content:center;
+  font-size:9px; font-weight:700; color:var(--text3); flex-shrink:0;
+}
+.step-dot.done { background:var(--blue); color:#fff; }
+.divider { height:1px; background:var(--border); margin:6px 0; }
+
+/* Type chips */
+.type-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:5px; }
+.type-chip {
+  font-size:11px; font-weight:600; padding:7px 4px;
+  border:1.5px solid transparent; border-radius:var(--r);
+  cursor:pointer; text-align:center; background:var(--bg3); color:var(--text2);
+  transition:all .12s;
+}
+.type-chip:hover { background:var(--bg4); }
+.type-chip.active { background:var(--bg4); border-color:var(--chip-color,#888); color:var(--text); }
+
+/* Inputs */
+.f-input, .f-ta {
+  width:100%; background:var(--bg3); border:1px solid var(--border2);
+  border-radius:var(--r); color:var(--text); font-family:var(--font);
+  font-size:12px; padding:8px 10px; outline:none;
+  transition:border-color .14s, box-shadow .14s; resize:none;
+}
+.f-input:focus, .f-ta:focus {
+  border-color:var(--blue); box-shadow:0 0 0 2.5px rgba(10,132,255,0.2);
+}
+.f-input::placeholder, .f-ta::placeholder { color:var(--text3); }
+.f-input.error { border-color:var(--red); box-shadow:0 0 0 2.5px rgba(255,69,58,0.2); }
+
+/* Sliders */
+.slider-row { display:flex; align-items:center; gap:9px; }
+.sl-name { font-family:var(--mono); font-size:10px; color:var(--text3); width:38px; flex-shrink:0; }
+.sl-val { font-family:var(--mono); font-size:10px; color:var(--blue); min-width:28px; text-align:right; flex-shrink:0; }
+input[type=range] {
+  flex:1; height:3px; -webkit-appearance:none; appearance:none;
+  background:var(--bg5); border-radius:2px; outline:none; cursor:pointer;
+}
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance:none; width:13px; height:13px; border-radius:50%;
+  background:var(--blue); cursor:pointer; box-shadow:0 0 0 2px rgba(10,132,255,0.25);
+}
+
+/* Buttons */
+.f-btn {
+  width:100%; font-family:var(--font); font-size:12px; font-weight:500;
+  padding:8px 14px; border-radius:var(--r); border:1px solid var(--border2);
+  background:var(--bg3); color:var(--text2); cursor:pointer;
+  transition:all .14s; text-align:center;
+}
+.f-btn:hover { background:var(--bg4); border-color:var(--border3); color:var(--text); }
+.f-btn.primary { background:var(--blue); border-color:var(--blue2); color:#fff; font-weight:600; }
+.f-btn.primary:hover { background:#0c8eff; }
+.f-btn.danger { border-color:rgba(255,69,58,0.35); color:var(--red); }
+.f-btn.danger:hover { background:rgba(255,69,58,0.1); }
+
+/* Connect banner */
+.conn-banner {
+  margin:0 14px 8px; padding:11px 12px;
+  background:rgba(255,159,10,0.09); border:1px solid rgba(255,159,10,0.28);
+  border-radius:var(--r2);
+}
+.conn-title { font-size:11px; font-weight:700; color:var(--orange); margin-bottom:4px; }
+.conn-sub { font-size:11px; color:var(--text2); line-height:1.55; }
+.conn-from { display:inline-block; font-size:11px; font-weight:600; padding:3px 9px; border-radius:20px; margin-top:7px; background:rgba(255,159,10,0.15); color:var(--orange); max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+
+/* Edge type list */
+.edge-list { display:flex; flex-direction:column; gap:4px; }
+.edge-btn {
+  font-family:var(--mono); font-size:11px; padding:6px 10px;
+  border:1px solid var(--border2); border-radius:var(--r);
+  cursor:pointer; background:var(--bg3); color:var(--text2);
+  text-align:left; transition:all .12s;
+}
+.edge-btn:hover { background:var(--bg4); }
+.edge-btn.active { border-color:var(--edge-color,#888); color:var(--edge-color,#888); background:var(--bg4); }
+
+/* ── CANVAS AREA ── */
+#cv-wrap { flex:1; position:relative; overflow:hidden; }
+canvas { display:block; width:100%; height:100%; cursor:grab; }
+canvas:active { cursor:grabbing; }
+
+/* Overlays */
+#conn-hint {
+  position:absolute; top:13px; left:50%; transform:translateX(-50%);
+  font-size:12px; font-weight:500; color:var(--orange);
+  background:rgba(255,159,10,0.1); border:1px solid rgba(255,159,10,0.3);
+  padding:6px 18px; border-radius:20px; white-space:nowrap;
+  pointer-events:none; opacity:0; transition:opacity .2s;
+}
+#conn-hint.visible { opacity:1; }
+#kb-hint {
+  position:absolute; bottom:13px; left:50%; transform:translateX(-50%);
+  font-family:var(--mono); font-size:10px; color:var(--text3);
+  background:rgba(22,22,24,0.88); border:1px solid var(--border);
+  padding:5px 14px; border-radius:20px; white-space:nowrap;
+  pointer-events:none; transition:opacity 1s;
+}
+.zoom-bar { position:absolute; bottom:13px; right:13px; display:flex; flex-direction:column; gap:4px; }
+.zoom-btn {
+  width:30px; height:30px; border-radius:var(--r);
+  border:1px solid var(--border2); background:rgba(22,22,24,0.9);
+  color:var(--text2); cursor:pointer;
+  display:flex; align-items:center; justify-content:center;
+  font-size:16px; font-weight:300; transition:all .14s;
+}
+.zoom-btn:hover { background:var(--bg3); border-color:var(--border3); color:var(--text); }
+.zoom-btn.fit { font-size:11px; font-weight:700; }
+#legend {
+  position:absolute; top:13px; left:13px;
+  background:rgba(22,22,24,0.88); border:1px solid var(--border);
+  border-radius:var(--r2); padding:9px 12px;
+  display:flex; flex-direction:column; gap:5px; pointer-events:none;
+}
+.lg-row { display:flex; align-items:center; gap:7px; }
+.lg-dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; }
+.lg-name { font-family:var(--mono); font-size:10px; color:var(--text3); }
+
+/* ── PLAYER PANEL ── */
+.play-empty { padding:28px 16px; display:flex; flex-direction:column; align-items:center; gap:14px; text-align:center; }
+.play-empty svg { opacity:.3; }
+.play-empty p { font-size:12px; color:var(--text3); line-height:1.65; }
+.play-node-head { padding:12px 14px; border-left:3px solid var(--nc,#888); }
+.play-badge {
+  display:inline-block; font-family:var(--mono); font-size:9px; font-weight:700;
+  padding:2px 8px; border-radius:20px; letter-spacing:.06em; margin-bottom:8px; text-transform:uppercase;
+}
+.play-title { font-size:15px; font-weight:700; line-height:1.35; color:var(--text); }
+.play-content { padding:12px 14px; font-size:12px; color:var(--text2); line-height:1.75; border-bottom:1px solid var(--border); }
+.play-meters { padding:11px 14px; border-bottom:1px solid var(--border); display:flex; flex-direction:column; gap:9px; }
+.meter-row { display:flex; align-items:center; gap:9px; }
+.m-lbl { font-family:var(--mono); font-size:10px; color:var(--text3); width:40px; flex-shrink:0; }
+.m-track { flex:1; height:3px; border-radius:2px; background:var(--bg4); overflow:hidden; }
+.m-fill { height:100%; border-radius:2px; transition:width .4s; }
+.m-val { font-family:var(--mono); font-size:10px; color:var(--text2); min-width:28px; text-align:right; }
+.play-conns { padding:10px 14px; border-bottom:1px solid var(--border); }
+.conn-entry {
+  display:flex; align-items:center; gap:9px; padding:6px 0; cursor:pointer;
+  border-radius:var(--r); transition:all .12s;
+}
+.conn-entry:hover { background:var(--bg3); padding:6px 8px; margin:0 -8px; }
+.conn-dot { width:9px; height:9px; border-radius:50%; flex-shrink:0; }
+.conn-meta { display:flex; flex-direction:column; gap:2px; min-width:0; }
+.conn-rel { font-family:var(--mono); font-size:9px; letter-spacing:.04em; }
+.conn-name { font-size:12px; font-weight:600; color:var(--text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.play-trail { padding:10px 14px; }
+.trail-label { font-family:var(--mono); font-size:10px; color:var(--text3); text-transform:uppercase; letter-spacing:.07em; margin-bottom:7px; }
+.trail-items { display:flex; flex-wrap:wrap; gap:3px; align-items:center; }
+.trail-item { font-family:var(--mono); font-size:11px; color:var(--text3); cursor:pointer; padding:2px 7px; border-radius:4px; transition:all .12s; white-space:nowrap; overflow:hidden; max-width:90px; text-overflow:ellipsis; }
+.trail-item:hover { color:var(--text); background:var(--bg3); }
+.trail-item.current { color:var(--blue); background:rgba(10,132,255,0.1); }
+.trail-sep { color:var(--text3); font-size:10px; }
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- TOPBAR -->
+  <header id="topbar">
+    <div class="mode-pills">
+      <button class="mpill on" id="btn-editor" onclick="AURA.setMode('edit')">Editor</button>
+      <button class="mpill" id="btn-player" onclick="AURA.setMode('play')">Player</button>
+    </div>
+    <div class="win-title">
+      <div class="wdot"></div>
+      <span id="filename-display">untitled.aura</span>
+    </div>
+    <div class="top-right">
+      <span id="statsbadge">0 nodes · 0 edges</span>
+      <button class="tbtn" onclick="AURA.newFile()">New</button>
+      <button class="tbtn" onclick="AURA.openFile()">Open…</button>
+      <button class="tbtn primary" onclick="AURA.saveFile()">Save</button>
+    </div>
+  </header>
+
+  <!-- WORKSPACE -->
+  <div id="workspace">
+
+    <!-- LEFT SIDEBAR (EDITOR) -->
+    <aside class="sidebar" id="sidebar-left">
+      <div class="sb-head"><span class="sb-title">Editor</span></div>
+      <div class="sb-body" id="edit-panel"></div>
+    </aside>
+
+    <!-- CANVAS -->
+    <div id="cv-wrap">
+      <canvas id="cv"></canvas>
+      <div id="conn-hint">Click another node to connect — or press Esc to cancel</div>
+      <div id="kb-hint">Scroll to zoom · Drag canvas to pan · Double-click canvas to fit all</div>
+      <div class="zoom-bar">
+        <button class="zoom-btn" onclick="AURA.zoomIn()">+</button>
+        <button class="zoom-btn" onclick="AURA.zoomOut()">−</button>
+        <button class="zoom-btn fit" onclick="AURA.fitView()">⊡</button>
+      </div>
+      <div id="legend"></div>
+    </div>
+
+    <!-- RIGHT SIDEBAR (PLAYER) -->
+    <aside class="sidebar hidden" id="sidebar-right">
+      <div class="sb-head"><span class="sb-title">Player</span></div>
+      <div id="play-panel"></div>
+    </aside>
+
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════
+//  EVERYTHING INSIDE AURA NAMESPACE — exposed to window
+//  so onclick="AURA.xxx()" always works
+// ═══════════════════════════════════════════════
+
+const AURA = (function() {
+
+  // ── Node / Edge type definitions ──
+  const NT = {
+    concept:  { fill:'rgba(10,132,255,0.13)',  stroke:'#0a84ff', text:'#5ac8fa', label:'Concept'  },
+    question: { fill:'rgba(255,159,10,0.13)',  stroke:'#ff9f0a', text:'#ffd60a', label:'Question' },
+    insight:  { fill:'rgba(48,209,88,0.13)',   stroke:'#30d158', text:'#30d158', label:'Insight'  },
+    memory:   { fill:'rgba(191,90,242,0.13)',  stroke:'#bf5af2', text:'#da8fff', label:'Memory'   },
+    emotion:  { fill:'rgba(255,55,95,0.13)',   stroke:'#ff375f', text:'#ff6b8a', label:'Emotion'  },
+    fact:     { fill:'rgba(90,200,250,0.13)',  stroke:'#5ac8fa', text:'#5ac8fa', label:'Fact'     },
+  };
+  const EDGE_COLORS = {
+    'causes':'#ff9f0a', 'supports':'#30d158', 'questions':'#ff375f',
+    'inspires':'#bf5af2', 'contradicts':'#ff6961', 'transforms':'#5ac8fa', 'leads to':'#98a0a8'
+  };
+  const NODE_TYPES = Object.keys(NT);
+  const EDGE_TYPES = Object.keys(EDGE_COLORS);
+
+  // ── State ──
+  let state = {
+    mode: 'edit',
+    nodes: [], edges: [],
+    sel: null,
+    connFrom: null, connType: 'supports',
+    alpha: 1,
+    cam: { x: 0, y: 0, scale: 1 },
+    hover: null,
+    drag: null, pan: null,
+    nid: 1, eid: 1,
+    trail: [],
+    form: { label:'', type:'concept', content:'', weight:70, pulse:50 },
+    mx: 0, my: 0
+  };
+
+  // ── Canvas ──
+  let cv, ctx, W, H, dpr;
+
+  function getNode(id) { return state.nodes.find(n => n.id === id); }
+  function nodeRadius(n) { return 13 + n.weight * 11; }
+  function screenToWorld(sx, sy) { return { x:(sx-state.cam.x)/state.cam.scale, y:(sy-state.cam.y)/state.cam.scale }; }
+  function worldToScreen(wx, wy) { return { x:wx*state.cam.scale+state.cam.x, y:wy*state.cam.scale+state.cam.y }; }
+  function escHtml(s) { return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+  function initCanvas() {
+    cv = document.getElementById('cv');
+    new ResizeObserver(resizeCanvas).observe(document.getElementById('cv-wrap'));
+    resizeCanvas();
+    setupCanvasEvents();
+    buildLegend();
+    requestAnimationFrame(loop);
+  }
+
+  function resizeCanvas() {
+    const wrap = document.getElementById('cv-wrap');
+    dpr = window.devicePixelRatio || 1;
+    W = wrap.clientWidth; H = wrap.clientHeight;
+    cv.width = W * dpr; cv.height = H * dpr;
+    cv.style.width = W + 'px'; cv.style.height = H + 'px';
+    ctx = cv.getContext('2d');
+    ctx.scale(dpr, dpr);
+  }
+
+  // ── Physics ──
+  function simulate() {
+    if (state.alpha < 0.003) return;
+    const ns = state.nodes, len = ns.length;
+    for (let i = 0; i < len; i++) {
+      for (let j = i+1; j < len; j++) {
+        const a=ns[i], b=ns[j], dx=b.x-a.x, dy=b.y-a.y, d=Math.sqrt(dx*dx+dy*dy)||1;
+        const f = 5800/(d*d) * state.alpha;
+        a.vx -= dx/d*f; a.vy -= dy/d*f;
+        b.vx += dx/d*f; b.vy += dy/d*f;
+      }
+    }
+    state.edges.forEach(e => {
+      const a=getNode(e.from), b=getNode(e.to); if(!a||!b) return;
+      const dx=b.x-a.x, dy=b.y-a.y, d=Math.sqrt(dx*dx+dy*dy)||1;
+      const tgt = 120 + (1-e.strength)*50;
+      const f = (d-tgt)*0.012*e.strength*state.alpha;
+      a.vx+=dx/d*f; a.vy+=dy/d*f; b.vx-=dx/d*f; b.vy-=dy/d*f;
+    });
+    let cx=0, cy=0;
+    ns.forEach(n => { cx+=n.x; cy+=n.y; });
+    cx/=len||1; cy/=len||1;
+    ns.forEach(n => { n.vx+=(0-cx)*0.0007*state.alpha; n.vy+=(0-cy)*0.0007*state.alpha; });
+    ns.forEach(n => {
+      if (n.fixed) return;
+      n.vx*=0.80; n.vy*=0.80; n.x+=n.vx; n.y+=n.vy;
+    });
+    state.alpha *= 0.975;
+  }
+
+  // ── Draw ──
+  function drawDots() {
+    const sp = 38 * state.cam.scale;
+    const ox = ((state.cam.x%sp)+sp)%sp, oy = ((state.cam.y%sp)+sp)%sp;
+    ctx.fillStyle = 'rgba(255,255,255,0.022)';
+    for (let x=ox; x<W; x+=sp) for (let y=oy; y<H; y+=sp) {
+      ctx.beginPath(); ctx.arc(x,y,0.8,0,Math.PI*2); ctx.fill();
+    }
+  }
+
+  function drawEdge(e) {
+    const a=getNode(e.from), b=getNode(e.to); if(!a||!b) return;
+    const as=worldToScreen(a.x,a.y), bs=worldToScreen(b.x,b.y);
+    const dx=bs.x-as.x, dy=bs.y-as.y, d=Math.sqrt(dx*dx+dy*dy)||1;
+    const ra=nodeRadius(a)*state.cam.scale, rb=nodeRadius(b)*state.cam.scale;
+    const x1=as.x+dx/d*ra, y1=as.y+dy/d*ra;
+    const x2=bs.x-dx/d*(rb+6), y2=bs.y-dy/d*(rb+6);
+    const col = EDGE_COLORS[e.type] || '#666';
+    const hi = state.sel && (e.from===state.sel || e.to===state.sel);
+
+    ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2);
+    ctx.strokeStyle = hi ? col : col+'38';
+    ctx.lineWidth = (0.8+e.strength*1.4) * (hi?1.7:1);
+    ctx.setLineDash([]); ctx.stroke();
+
+    // arrowhead
+    const ang=Math.atan2(y2-y1,x2-x1), al=7.5, av=0.42;
+    ctx.beginPath();
+    ctx.moveTo(x2,y2); ctx.lineTo(x2-al*Math.cos(ang-av),y2-al*Math.sin(ang-av));
+    ctx.moveTo(x2,y2); ctx.lineTo(x2-al*Math.cos(ang+av),y2-al*Math.sin(ang+av));
+    ctx.strokeStyle = hi ? col : col+'38'; ctx.lineWidth=1.3; ctx.stroke();
+
+    if (state.cam.scale>0.55 && hi) {
+      ctx.font=`400 ${Math.round(10*state.cam.scale)}px SF Mono,monospace`;
+      ctx.textAlign='center'; ctx.textBaseline='middle';
+      ctx.fillStyle = col+'aa';
+      ctx.fillText(e.type, (x1+x2)/2, (y1+y2)/2-9*state.cam.scale);
+    }
+  }
+
+  function drawNode(n, t) {
+    const sp = worldToScreen(n.x, n.y);
+    const r = nodeRadius(n) * state.cam.scale;
+    const nt = NT[n.type];
+    const isSel = n.id===state.sel, isHov = n.id===state.hover, isCf = n.id===state.connFrom;
+
+    // Pulse rings
+    if (n.pulse > 0.18) {
+      const period = 3200 / Math.max(0.1, n.pulse);
+      const pt = (t % period) / period;
+      ctx.beginPath(); ctx.arc(sp.x, sp.y, r+pt*27*state.cam.scale, 0, Math.PI*2);
+      const a2 = Math.max(0,Math.floor((1-pt)*n.pulse*0.52*255)).toString(16).padStart(2,'0');
+      ctx.strokeStyle = nt.stroke + a2; ctx.lineWidth=1.2; ctx.stroke();
+      if (n.pulse > 0.5) {
+        const pt2 = ((t+period*0.5)%period)/period;
+        ctx.beginPath(); ctx.arc(sp.x, sp.y, r+pt2*27*state.cam.scale, 0, Math.PI*2);
+        const a3 = Math.max(0,Math.floor((1-pt2)*n.pulse*0.3*255)).toString(16).padStart(2,'0');
+        ctx.strokeStyle = nt.stroke + a3; ctx.lineWidth=0.7; ctx.stroke();
+      }
+    }
+
+    // Glow
+    if (isSel || isHov || isCf) {
+      ctx.shadowColor = isCf ? '#ff9f0a' : nt.stroke;
+      ctx.shadowBlur = isSel ? 22 : 14;
+    }
+
+    // Body
+    const gr = ctx.createRadialGradient(sp.x-r*0.25, sp.y-r*0.25, 0, sp.x, sp.y, r);
+    gr.addColorStop(0, nt.fill.replace('0.13','0.22'));
+    gr.addColorStop(1, nt.fill);
+    ctx.beginPath(); ctx.arc(sp.x,sp.y,r,0,Math.PI*2);
+    ctx.fillStyle=gr; ctx.fill();
+    ctx.strokeStyle = isCf ? '#ff9f0a' : nt.stroke;
+    ctx.lineWidth = isSel?2.6:isHov?2.1:1.6; ctx.stroke();
+    ctx.shadowBlur = 0;
+
+    // Letter
+    const fs = Math.max(10, Math.round(r*0.5));
+    ctx.font=`700 ${fs}px -apple-system,sans-serif`;
+    ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.fillStyle=nt.text; ctx.fillText(nt.label[0], sp.x, sp.y);
+
+    // Label under node
+    if (state.cam.scale > 0.36) {
+      const mc = Math.round(18/Math.max(0.36,state.cam.scale));
+      const lb = n.label.length>mc ? n.label.slice(0,mc-1)+'…' : n.label;
+      ctx.font=`500 ${Math.max(9.5,Math.round(11*state.cam.scale))}px -apple-system,sans-serif`;
+      ctx.fillStyle='rgba(255,255,255,0.62)'; ctx.textBaseline='top';
+      ctx.fillText(lb, sp.x, sp.y+r+5*state.cam.scale);
+    }
+  }
+
+  function draw(t) {
+    if (!ctx) return;
+    ctx.clearRect(0,0,W,H);
+    ctx.fillStyle='#161618'; ctx.fillRect(0,0,W,H);
+    drawDots();
+    state.edges.forEach(e => drawEdge(e));
+
+    // Live connect line
+    if (state.connFrom) {
+      const fn = getNode(state.connFrom);
+      if (fn) {
+        const fs = worldToScreen(fn.x, fn.y);
+        ctx.beginPath(); ctx.moveTo(fs.x,fs.y); ctx.lineTo(state.mx,state.my);
+        ctx.strokeStyle='rgba(255,159,10,0.55)'; ctx.lineWidth=1.5;
+        ctx.setLineDash([5,4]); ctx.stroke(); ctx.setLineDash([]);
+      }
+    }
+    state.nodes.forEach(n => drawNode(n, t));
+  }
+
+  function loop(t) { simulate(); draw(t); requestAnimationFrame(loop); }
+
+  // ── Canvas events ──
+  function getCanvasPos(e) {
+    const rc = cv.getBoundingClientRect();
+    const src = e.touches ? e.touches[0] : e;
+    return { x: src.clientX-rc.left, y: src.clientY-rc.top };
+  }
+
+  function hitTest(sx, sy) {
+    const w = screenToWorld(sx, sy);
+    for (let i=state.nodes.length-1; i>=0; i--) {
+      const n=state.nodes[i], dx=w.x-n.x, dy=w.y-n.y;
+      if (Math.sqrt(dx*dx+dy*dy) <= nodeRadius(n)) return n;
+    }
+    return null;
+  }
+
+  function setupCanvasEvents() {
+    cv.addEventListener('mousedown', e => {
+      const p=getCanvasPos(e), h=hitTest(p.x,p.y);
+      if (h) { state.drag={node:h,sx:p.x,sy:p.y,moved:false}; h.fixed=true; state.alpha=Math.max(state.alpha,0.1); }
+      else    { state.pan={sx:p.x,sy:p.y,cx:state.cam.x,cy:state.cam.y}; }
+      e.preventDefault();
+    });
+
+    cv.addEventListener('mousemove', e => {
+      const p=getCanvasPos(e); state.mx=p.x; state.my=p.y;
+      if (state.drag) {
+        const d=state.drag, dx=p.x-d.sx, dy=p.y-d.sy;
+        if (Math.sqrt(dx*dx+dy*dy)>4) d.moved=true;
+        if (d.moved) { const w=screenToWorld(p.x,p.y); d.node.x=w.x; d.node.y=w.y; state.alpha=Math.max(state.alpha,0.18); }
+      } else if (state.pan) {
+        state.cam.x = state.pan.cx+(p.x-state.pan.sx);
+        state.cam.y = state.pan.cy+(p.y-state.pan.sy);
+      } else {
+        const h=hitTest(p.x,p.y); state.hover=h?h.id:null;
+        cv.style.cursor = h ? (state.connFrom&&h.id!==state.connFrom?'crosshair':'pointer') : 'grab';
+      }
+    });
+
+    cv.addEventListener('mouseup', e => {
+      const p=getCanvasPos(e);
+      if (state.drag) {
+        const d=state.drag; d.node.fixed=false;
+        if (!d.moved) {
+          if (state.connFrom && d.node.id!==state.connFrom) finishConnect(d.node.id);
+          else selectNode(d.node.id);
+        }
+        state.drag=null; state.alpha=Math.max(state.alpha,0.04);
+      } else if (state.pan) {
+        state.pan=null;
+        if (!hitTest(p.x,p.y) && !state.connFrom) { state.sel=null; renderPanels(); }
+      }
+    });
+
+    cv.addEventListener('wheel', e => {
+      e.preventDefault();
+      const p=getCanvasPos(e), f=e.deltaY>0?0.88:1.14;
+      const wx=(p.x-state.cam.x)/state.cam.scale, wy=(p.y-state.cam.y)/state.cam.scale;
+      state.cam.scale = Math.min(6, Math.max(0.12, state.cam.scale*f));
+      state.cam.x = p.x-wx*state.cam.scale; state.cam.y = p.y-wy*state.cam.scale;
+    }, {passive:false});
+
+    cv.addEventListener('dblclick', e => { if (!hitTest(...Object.values(getCanvasPos(e)))) fitView(); });
+
+    document.addEventListener('keydown', e => {
+      if (e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA') return;
+      if (e.key==='Escape') { cancelConnect(); state.sel=null; renderPanels(); }
+      if ((e.key==='Delete'||e.key==='Backspace') && state.sel) deleteNode(state.sel);
+      if (e.key==='f'||e.key==='F') fitView();
+    });
+  }
+
+  // ── View ──
+  function fitView() {
+    if (!state.nodes.length) return;
+    const xs=state.nodes.map(n=>n.x), ys=state.nodes.map(n=>n.y);
+    const minX=Math.min(...xs), maxX=Math.max(...xs);
+    const minY=Math.min(...ys), maxY=Math.max(...ys);
+    const pw=Math.max(1,maxX-minX), ph=Math.max(1,maxY-minY), pad=110;
+    state.cam.scale = Math.min(3, Math.max(0.18, Math.min((W-pad*2)/pw,(H-pad*2)/ph)));
+    state.cam.x = W/2-(minX+pw/2)*state.cam.scale;
+    state.cam.y = H/2-(minY+ph/2)*state.cam.scale;
+  }
+
+  function zoomIn()  { const f=1.2; state.cam.scale=Math.min(6,state.cam.scale*f); state.cam.x=W/2-(W/2-state.cam.x)*f; state.cam.y=H/2-(H/2-state.cam.y)*f; }
+  function zoomOut() { const f=0.8; state.cam.scale=Math.max(0.12,state.cam.scale*f); state.cam.x=W/2-(W/2-state.cam.x)*f; state.cam.y=H/2-(H/2-state.cam.y)*f; }
+
+  // ── Node operations ──
+  function addNode(data) {
+    const cx = state.nodes.length ? state.nodes.reduce((s,n)=>s+n.x,0)/state.nodes.length : 0;
+    const cy = state.nodes.length ? state.nodes.reduce((s,n)=>s+n.y,0)/state.nodes.length : 0;
+    const n = {
+      id: 'n'+(state.nid++), type:data.type, label:data.label.trim(), content:data.content.trim(),
+      weight:data.weight/100, pulse:data.pulse/100, tags:[], created:Date.now(),
+      x:cx+(Math.random()-.5)*130, y:cy+(Math.random()-.5)*130,
+      vx:(Math.random()-.5)*2.5, vy:(Math.random()-.5)*2.5, fixed:false
+    };
+    state.nodes.push(n); state.sel=n.id; state.alpha=Math.max(state.alpha,0.65);
+    updateStats();
+    return n;
+  }
+
+  function deleteNode(id) {
+    state.nodes = state.nodes.filter(n => n.id!==id);
+    state.edges = state.edges.filter(e => e.from!==id && e.to!==id);
+    state.sel=null; cancelConnect();
+    state.alpha=Math.max(state.alpha,0.3);
+    updateStats(); renderPanels();
+  }
+
+  function selectNode(id) {
+    state.sel = id;
+    if (state.mode==='edit') {
+      const n=getNode(id);
+      state.form = { label:n.label, type:n.type, content:n.content, weight:Math.round(n.weight*100), pulse:Math.round(n.pulse*100) };
+    }
+    if (state.mode==='play') {
+      if (state.trail[state.trail.length-1]!==id) state.trail.push(id);
+    }
+    renderPanels();
+  }
+
+  function startConnect(id) {
+    state.connFrom = id;
+    document.getElementById('conn-hint').classList.add('visible');
+    renderEditPanel();
+  }
+
+  function cancelConnect() {
+    state.connFrom = null;
+    document.getElementById('conn-hint').classList.remove('visible');
+  }
+
+  function finishConnect(toId) {
+    if (!state.connFrom) return;
+    if (state.connFrom===toId) { cancelConnect(); renderPanels(); return; }
+    if (state.edges.find(e=>e.from===state.connFrom&&e.to===toId)) { cancelConnect(); renderPanels(); return; }
+    state.edges.push({ id:'e'+(state.eid++), from:state.connFrom, to:toId, type:state.connType, strength:0.72 });
+    const fromId = state.connFrom;
+    cancelConnect(); state.sel=fromId;
+    state.alpha=Math.max(state.alpha,0.3);
+    updateStats(); renderPanels();
+  }
+
+  // ── Mode switching ──
+  function setMode(m) {
+    state.mode=m; cancelConnect();
+    document.getElementById('btn-editor').classList.toggle('on', m==='edit');
+    document.getElementById('btn-player').classList.toggle('on', m==='play');
+    document.getElementById('sidebar-left').classList.toggle('hidden', m==='play');
+    document.getElementById('sidebar-right').classList.toggle('hidden', m==='edit');
+    if (m==='play') state.trail = state.sel ? [state.sel] : [];
+    renderPanels();
+  }
+
+  function setConnType(t) { state.connType=t; renderEditPanel(); }
+  function setFormType(t) { state.form.type=t; renderEditPanel(); }
+
+  // ── Render panels ──
+  function renderPanels() { renderEditPanel(); renderPlayPanel(); }
+
+  function renderEditPanel() {
+    const container = document.getElementById('edit-panel');
+    if (!container) return;
+
+    // ── CONNECTING STATE ──
+    if (state.connFrom) {
+      const fn = getNode(state.connFrom);
+      if (!fn) { cancelConnect(); renderEditPanel(); return; }
+
+      const edgeBtns = EDGE_TYPES.map(t => {
+        const col = EDGE_COLORS[t];
+        return `<button class="edge-btn${t===state.connType?' active':''}" style="--edge-color:${col};" onclick="AURA.setConnType('${t}')">${t}</button>`;
+      }).join('');
+
+      container.innerHTML = `
+        <div style="padding:12px 14px 8px;">
+          <div class="conn-banner">
+            <div class="conn-title">🔗 Connecting from:</div>
+            <div class="conn-sub">Now click any other node on the canvas to draw the arrow.</div>
+            <div class="conn-from">${escHtml(fn.label)}</div>
+          </div>
+        </div>
+        <div class="f-sec">
+          <div class="f-label">Relationship type</div>
+          <div class="edge-list">${edgeBtns}</div>
+        </div>
+        <div style="padding:6px 14px 14px;">
+          <button class="f-btn danger" onclick="AURA.cancelConnect();AURA.renderPanels();">Cancel connection</button>
+        </div>`;
+      return;
+    }
+
+    // ── ADD / EDIT FORM ──
+    const sn = state.sel ? getNode(state.sel) : null;
+    const f = state.form;
+
+    const typeBtns = NODE_TYPES.map(k => {
+      const nt = NT[k];
+      return `<button class="type-chip${f.type===k?' active':''}" style="--chip-color:${nt.stroke};" onclick="AURA.setFormType('${k}')">${nt.label}</button>`;
+    }).join('');
+
+    container.innerHTML = `
+      <div class="f-sec">
+        <div class="f-label"><span class="step-dot done">1</span> Node type</div>
+        <div class="type-grid">${typeBtns}</div>
+      </div>
+      <div class="divider"></div>
+      <div class="f-sec">
+        <div class="f-label"><span class="step-dot${f.label?' done':''}">2</span> Label <span style="font-size:9px;color:var(--text3);font-weight:400;text-transform:none;letter-spacing:0;"> — short title</span></div>
+        <input class="f-input" id="form-label" value="${escHtml(f.label)}" placeholder="e.g. Climate Change, What is love?" maxlength="64"
+          oninput="AURA.onLabelInput(this.value)">
+      </div>
+      <div class="f-sec">
+        <div class="f-label"><span class="step-dot${f.content?' done':''}">3</span> Content <span style="font-size:9px;color:var(--text3);font-weight:400;text-transform:none;letter-spacing:0;"> — full description</span></div>
+        <textarea class="f-ta" id="form-content" rows="4" placeholder="Describe this idea in your own words…"
+          oninput="AURA.onContentInput(this.value)">${escHtml(f.content)}</textarea>
+      </div>
+      <div class="divider"></div>
+      <div class="f-sec">
+        <div class="f-label" style="margin-bottom:10px;">Settings</div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div>
+            <div style="font-size:10px;color:var(--text3);margin-bottom:5px;">Weight — controls node size</div>
+            <div class="slider-row">
+              <span class="sl-name">Size</span>
+              <input type="range" id="sl-weight" min="10" max="100" value="${f.weight}"
+                oninput="AURA.onWeightInput(+this.value)">
+              <span class="sl-val" id="sv-weight">${f.weight}%</span>
+            </div>
+          </div>
+          <div>
+            <div style="font-size:10px;color:var(--text3);margin-bottom:5px;">Pulse — glow ring speed</div>
+            <div class="slider-row">
+              <span class="sl-name">Pulse</span>
+              <input type="range" id="sl-pulse" min="0" max="100" value="${f.pulse}"
+                oninput="AURA.onPulseInput(+this.value)">
+              <span class="sl-val" id="sv-pulse">${f.pulse}%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div style="padding:6px 14px 16px;display:flex;flex-direction:column;gap:7px;">
+        ${sn ? `
+          <button class="f-btn primary" onclick="AURA.saveNode()">✓ Save changes</button>
+          <button class="f-btn" onclick="AURA.startConnect('${sn.id}')">⟶ Connect to another node</button>
+          <button class="f-btn danger" onclick="AURA.deleteNode('${sn.id}')">Delete node</button>
+          <div style="font-size:10px;color:var(--text3);padding-top:2px;">
+            ${NT[sn.type].label} · ${sn.id} · ${state.edges.filter(e=>e.from===sn.id||e.to===sn.id).length} connection(s)
+          </div>
+        ` : `
+          <button class="f-btn primary" onclick="AURA.submitAddNode()">＋ Add node to canvas</button>
+          <div style="font-size:11px;color:var(--text3);line-height:1.65;padding-top:2px;">
+            Fill in label (step 2) and content (step 3), then click Add.<br><br>
+            After adding, <b style="color:var(--text2);">click a node on the canvas</b> to select, edit, or connect it.
+          </div>
+        `}
+      </div>`;
+  }
+
+  // Live form update helpers — update state without re-rendering
+  function onLabelInput(v) {
+    state.form.label = v;
+    const dot = document.querySelectorAll('#edit-panel .step-dot')[1];
+    if (dot) dot.classList.toggle('done', v.length>0);
+  }
+  function onContentInput(v) {
+    state.form.content = v;
+    const dot = document.querySelectorAll('#edit-panel .step-dot')[2];
+    if (dot) dot.classList.toggle('done', v.length>0);
+  }
+  function onWeightInput(v) {
+    state.form.weight = v;
+    const el = document.getElementById('sv-weight');
+    if (el) el.textContent = v + '%';
+  }
+  function onPulseInput(v) {
+    state.form.pulse = v;
+    const el = document.getElementById('sv-pulse');
+    if (el) el.textContent = v + '%';
+  }
+
+  function submitAddNode() {
+    // Read fresh values from inputs in case user typed but didn't blur
+    const labelEl = document.getElementById('form-label');
+    const contentEl = document.getElementById('form-content');
+    if (labelEl) state.form.label = labelEl.value;
+    if (contentEl) state.form.content = contentEl.value;
+
+    if (!state.form.label.trim()) {
+      if (labelEl) { labelEl.classList.add('error'); setTimeout(()=>labelEl.classList.remove('error'),1600); labelEl.focus(); }
+      return;
+    }
+    addNode({...state.form});
+    state.form = { label:'', type:state.form.type, content:'', weight:70, pulse:50 };
+    renderPanels();
+  }
+
+  function saveNode() {
+    const n = getNode(state.sel); if (!n) return;
+    // Read fresh values from DOM
+    const labelEl = document.getElementById('form-label');
+    const contentEl = document.getElementById('form-content');
+    if (labelEl) state.form.label = labelEl.value;
+    if (contentEl) state.form.content = contentEl.value;
+
+    n.type=state.form.type;
+    n.label=state.form.label.trim()||n.label;
+    n.content=state.form.content.trim();
+    n.weight=state.form.weight/100;
+    n.pulse=state.form.pulse/100;
+    state.alpha=Math.max(state.alpha,0.18);
+    renderPanels();
+  }
+
+  // ── Play panel ──
+  function renderPlayPanel() {
+    const container = document.getElementById('play-panel');
+    if (!container) return;
+
+    if (!state.sel) {
+      container.innerHTML = `<div class="play-empty">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <p>Click any node on the canvas to read its content and explore its connections.</p>
+      </div>`;
+      return;
+    }
+    const n = getNode(state.sel); if (!n) { container.innerHTML=''; return; }
+    const nt = NT[n.type];
+    const conns = state.edges.filter(e=>e.from===n.id||e.to===n.id);
+
+    const connHtml = conns.length ? `
+      <div class="play-conns">
+        <div class="f-label" style="margin-bottom:8px;">Connections (${conns.length})</div>
+        ${conns.map(e => {
+          const oid=e.from===n.id?e.to:e.from, o=getNode(oid); if(!o) return'';
+          const ont=NT[o.type], dir=e.from===n.id?'→':'←';
+          return `<div class="conn-entry" onclick="AURA.selectNode('${o.id}')">
+            <div class="conn-dot" style="background:${ont.fill};border:1.5px solid ${ont.stroke};"></div>
+            <div class="conn-meta">
+              <span class="conn-rel" style="color:${EDGE_COLORS[e.type]||'#888'};">${dir} ${e.type}</span>
+              <span class="conn-name">${escHtml(o.label)}</span>
+            </div>
+          </div>`;
+        }).join('')}
+      </div>` : '';
+
+    const trailHtml = state.trail.length>1 ? `
+      <div class="play-trail">
+        <div class="trail-label">Navigation trail</div>
+        <div class="trail-items">
+          ${state.trail.map((id,i)=>{
+            const hn=getNode(id); if(!hn) return'';
+            return `${i>0?'<span class="trail-sep">›</span>':''}
+              <span class="trail-item${id===state.sel?' current':''}" onclick="AURA.selectNode('${id}')" title="${escHtml(hn.label)}">${escHtml(hn.label)}</span>`;
+          }).join('')}
+        </div>
+      </div>` : '';
+
+    container.innerHTML = `
+      <div class="play-node-head" style="--nc:${nt.stroke};">
+        <span class="play-badge" style="background:${nt.fill};color:${nt.text};border:1px solid ${nt.stroke}44;">${nt.label}</span>
+        <div class="play-title">${escHtml(n.label)}</div>
+      </div>
+      ${n.content ? `<div class="play-content">${escHtml(n.content)}</div>` : ''}
+      <div class="play-meters">
+        <div class="meter-row"><span class="m-lbl">Weight</span><div class="m-track"><div class="m-fill" style="width:${Math.round(n.weight*100)}%;background:${nt.stroke};"></div></div><span class="m-val">${Math.round(n.weight*100)}%</span></div>
+        <div class="meter-row"><span class="m-lbl">Pulse</span><div class="m-track"><div class="m-fill" style="width:${Math.round(n.pulse*100)}%;background:${nt.stroke};"></div></div><span class="m-val">${Math.round(n.pulse*100)}%</span></div>
+      </div>
+      ${connHtml}
+      ${trailHtml}`;
+  }
+
+  // ── Stats ──
+  function updateStats() {
+    const el = document.getElementById('statsbadge');
+    if (el) el.textContent = state.nodes.length+' node'+(state.nodes.length!==1?'s':'')+' · '+state.edges.length+' edge'+(state.edges.length!==1?'s':'');
+  }
+
+  // ── File I/O ──
+  function newFile() {
+    if (state.nodes.length && !confirm('Start a new file? Unsaved work will be lost.')) return;
+    state.nodes=[]; state.edges=[]; state.sel=null; cancelConnect();
+    state.nid=1; state.eid=1; state.alpha=0.3;
+    document.getElementById('filename-display').textContent='untitled.aura';
+    updateStats(); renderPanels();
+  }
+
+  function saveFile() {
+    const fname = document.getElementById('filename-display').textContent.replace('.aura','');
+    const data = {
+      aura:'1.0', title:fname, created:new Date().toISOString(),
+      nodes: state.nodes.map(n=>({id:n.id,type:n.type,label:n.label,content:n.content,weight:+n.weight.toFixed(2),pulse:+n.pulse.toFixed(2),tags:n.tags||[],x:Math.round(n.x),y:Math.round(n.y)})),
+      edges: state.edges.map(e=>({id:e.id,from:e.from,to:e.to,type:e.type,strength:e.strength}))
+    };
+    const blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
+    const a = document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=fname+'.aura'; a.click();
+  }
+
+  function openFile() {
+    const inp = document.createElement('input'); inp.type='file'; inp.accept='.aura,.json';
+    inp.onchange = e => {
+      const f=e.target.files[0]; if(!f) return;
+      const reader=new FileReader();
+      reader.onload = ev => {
+        try {
+          const d = JSON.parse(ev.target.result);
+          if (!d.nodes || !Array.isArray(d.nodes)) throw new Error('Invalid .aura file — missing nodes array');
+          state.nodes = d.nodes.map(n=>({...n,vx:0,vy:0,fixed:false,tags:n.tags||[]}));
+          state.edges = d.edges || [];
+          state.sel=null; cancelConnect();
+          const maxN = Math.max(0,...state.nodes.map(n=>parseInt(n.id.replace(/\D/g,''))||0));
+          const maxE = Math.max(0,...state.edges.map(e=>parseInt(e.id.replace(/\D/g,''))||0));
+          state.nid=maxN+1; state.eid=maxE+1; state.alpha=0.5;
+          document.getElementById('filename-display').textContent=f.name;
+          setTimeout(fitView, 150);
+          updateStats(); renderPanels();
+        } catch(err) { alert('Could not open file:\n'+err.message); }
+      };
+      reader.readAsText(f);
+    };
+    inp.click();
+  }
+
+  // ── Legend ──
+  function buildLegend() {
+    document.getElementById('legend').innerHTML = Object.entries(NT).map(([k,v])=>`
+      <div class="lg-row">
+        <div class="lg-dot" style="background:${v.fill};border:1px solid ${v.stroke};"></div>
+        <span class="lg-name">${v.label}</span>
+      </div>`).join('');
+  }
+
+  // ── Load sample data ──
+  function loadSample() {
+    const nodes = [
+      {id:'n1',type:'concept', label:'AURA file format',             content:'A new kind of file for the AI era. Stores interconnected thoughts — not a flat document, not a video. Pure meaning you can navigate and grow.',weight:.9,pulse:.55},
+      {id:'n2',type:'question',label:'Why do we think in webs?',     content:'Human memory is associative, not linear. When you remember one idea, related ideas surface automatically. AURA mirrors this structure.',weight:.75,pulse:.82},
+      {id:'n3',type:'insight', label:'Text flattens thinking',       content:'Every book, email, and document forces 3D thinking into a 1D line. What if your ideas could exist as a spatial web instead?',weight:.78,pulse:.45},
+      {id:'n4',type:'concept', label:'Nodes = units of thought',     content:'Each node holds one idea. Pick a type: Concept, Question, Insight, Memory, Emotion, or Fact. Set its weight (size) and pulse (glow animation).',weight:.72,pulse:.35},
+      {id:'n5',type:'concept', label:'Edges = relationships',        content:'Arrows connecting nodes. Each edge has a relationship type: causes · supports · questions · inspires · contradicts · transforms · leads to.',weight:.72,pulse:.35},
+      {id:'n6',type:'fact',    label:'.aura files are plain JSON',   content:'Open any .aura file in a text editor — you\'ll find a nodes array and an edges array. Simple, readable, AI-friendly, future-proof.',weight:.58,pulse:.18},
+      {id:'n7',type:'memory',  label:'Ancient Mind Palace',          content:'Orators memorized speeches by placing ideas in imaginary rooms. AURA is a digital mind palace where ideas find positions via physics simulation.',weight:.62,pulse:.3},
+      {id:'n8',type:'emotion', label:'Curiosity',                    content:'The feeling that creates edges. Curiosity connects the familiar to the strange — it\'s what makes a knowledge web grow organically.',weight:.55,pulse:.92},
+      {id:'n9',type:'insight', label:'AI thinks in graphs too',      content:'Neural networks represent meaning as interconnected vectors — not linear sequences. AURA externalizes that relational structure for humans.',weight:.85,pulse:.58},
+      {id:'n10',type:'fact',   label:'6 node types',                 content:'Concept · Question · Insight · Memory · Emotion · Fact. Each is color-coded and represents a different kind of thought-unit in the web.',weight:.58,pulse:.22},
+    ];
+    const edges = [
+      {id:'e1',from:'n1',to:'n2',type:'inspires',    strength:.85},
+      {id:'e2',from:'n2',to:'n3',type:'causes',      strength:.7},
+      {id:'e3',from:'n3',to:'n1',type:'inspires',    strength:.65},
+      {id:'e4',from:'n4',to:'n1',type:'supports',    strength:.9},
+      {id:'e5',from:'n5',to:'n1',type:'supports',    strength:.9},
+      {id:'e6',from:'n10',to:'n4',type:'leads to',   strength:.75},
+      {id:'e7',from:'n9',to:'n1',type:'inspires',    strength:.72},
+      {id:'e8',from:'n8',to:'n2',type:'causes',      strength:.5},
+      {id:'e9',from:'n7',to:'n1',type:'leads to',    strength:.6},
+      {id:'e10',from:'n6',to:'n1',type:'supports',   strength:.8},
+      {id:'e11',from:'n9',to:'n3',type:'contradicts',strength:.55},
+    ];
+    nodes[0].x=0; nodes[0].y=0;
+    for (let i=1;i<nodes.length;i++) {
+      const a=(i/(nodes.length-1))*Math.PI*2;
+      nodes[i].x=175*Math.cos(a); nodes[i].y=175*Math.sin(a);
+    }
+    state.nodes = nodes.map(n=>({...n,vx:(Math.random()-.5)*2,vy:(Math.random()-.5)*2,fixed:false,tags:[]}));
+    state.edges = edges;
+    state.nid=11; state.eid=12;
+    document.getElementById('filename-display').textContent='what-is-aura.aura';
+  }
+
+  // ── Init ──
+  function init() {
+    initCanvas();
+    loadSample();
+    updateStats();
+    renderPanels();
+    setTimeout(()=>{ state.cam.x=W/2; state.cam.y=H/2; state.cam.scale=0.85; fitView(); }, 120);
+    setTimeout(()=>{ const h=document.getElementById('kb-hint'); if(h)h.style.opacity='0'; }, 6000);
+  }
+
+  // Public API — everything needed by onclick attributes
+  return {
+    setMode, setConnType, setFormType,
+    onLabelInput, onContentInput, onWeightInput, onPulseInput,
+    submitAddNode, saveNode, deleteNode, selectNode,
+    startConnect, cancelConnect, renderPanels,
+    fitView, zoomIn, zoomOut,
+    newFile, saveFile, openFile,
+    init
+  };
+})();
+
+window.addEventListener('load', AURA.init);
+</script>
+</body>
+</html>

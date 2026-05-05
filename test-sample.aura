@@ -1,0 +1,106 @@
+{
+  "aura": "1.0",
+  "title": "test-sample",
+  "created": "2026-05-03T00:00:00Z",
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "concept",
+      "label": "AURA format",
+      "content": "A new file format for the AI era. Stores ideas as an interconnected web — not flat text, not video. Pure meaning you can navigate.",
+      "weight": 0.9,
+      "pulse": 0.55,
+      "tags": ["core"],
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": "n2",
+      "type": "question",
+      "label": "Why not just use text?",
+      "content": "Text forces all ideas into a single line. But thinking is not linear — it jumps, connects, loops back. What do we lose by linearizing everything?",
+      "weight": 0.72,
+      "pulse": 0.85,
+      "tags": [],
+      "x": 180,
+      "y": -60
+    },
+    {
+      "id": "n3",
+      "type": "insight",
+      "label": "Intelligence is relational",
+      "content": "All meaningful knowledge is defined by relationships, not isolated facts. A concept without connections to other concepts has no real meaning.",
+      "weight": 0.82,
+      "pulse": 0.5,
+      "tags": [],
+      "x": 180,
+      "y": 80
+    },
+    {
+      "id": "n4",
+      "type": "fact",
+      "label": "Nodes are ideas",
+      "content": "Each node in AURA holds one unit of thought. It has a type, a label, detailed content, a weight (size) and a pulse (urgency animation).",
+      "weight": 0.65,
+      "pulse": 0.3,
+      "tags": [],
+      "x": -160,
+      "y": -80
+    },
+    {
+      "id": "n5",
+      "type": "fact",
+      "label": "Edges are relationships",
+      "content": "Arrows connecting nodes carry a named relationship: causes, supports, questions, inspires, contradicts, transforms, or leads to.",
+      "weight": 0.65,
+      "pulse": 0.3,
+      "tags": [],
+      "x": -160,
+      "y": 80
+    },
+    {
+      "id": "n6",
+      "type": "memory",
+      "label": "The Mind Palace",
+      "content": "Ancient orators memorized entire speeches by placing ideas in imaginary rooms. AURA is a digital mind palace where ideas find their positions through physics.",
+      "weight": 0.6,
+      "pulse": 0.38,
+      "tags": [],
+      "x": 0,
+      "y": -180
+    },
+    {
+      "id": "n7",
+      "type": "emotion",
+      "label": "Curiosity",
+      "content": "The feeling that creates edges. When you are curious, you connect the familiar to the strange. Curiosity is what makes a knowledge web grow.",
+      "weight": 0.55,
+      "pulse": 0.95,
+      "tags": [],
+      "x": 0,
+      "y": 180
+    },
+    {
+      "id": "n8",
+      "type": "insight",
+      "label": "AI thinks in graphs",
+      "content": "Neural networks represent meaning as interconnected high-dimensional vectors — fundamentally relational, not sequential. AURA externalizes this structure for humans.",
+      "weight": 0.82,
+      "pulse": 0.62,
+      "tags": ["ai"],
+      "x": -180,
+      "y": 0
+    }
+  ],
+  "edges": [
+    { "id": "e1", "from": "n1", "to": "n2", "type": "questions",   "strength": 0.8  },
+    { "id": "e2", "from": "n3", "to": "n1", "type": "supports",    "strength": 0.85 },
+    { "id": "e3", "from": "n4", "to": "n1", "type": "supports",    "strength": 0.9  },
+    { "id": "e4", "from": "n5", "to": "n1", "type": "supports",    "strength": 0.9  },
+    { "id": "e5", "from": "n6", "to": "n1", "type": "leads to",    "strength": 0.65 },
+    { "id": "e6", "from": "n7", "to": "n2", "type": "causes",      "strength": 0.55 },
+    { "id": "e7", "from": "n8", "to": "n3", "type": "inspires",    "strength": 0.75 },
+    { "id": "e8", "from": "n8", "to": "n1", "type": "inspires",    "strength": 0.7  },
+    { "id": "e9", "from": "n2", "to": "n3", "type": "leads to",    "strength": 0.6  }
+  ]
+}
